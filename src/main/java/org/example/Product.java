@@ -1,10 +1,10 @@
 package org.example;
 
 public class Product {
-    String name;
-    int price;
-    String description;
-    int stock;
+    private String name;
+    private int price;
+    private String description;
+    private int stock;
 
     // 상품 정보 초기화
     public Product(String name, int price, String description, int stock) {
@@ -26,6 +26,23 @@ public class Product {
     }
     public int getStock() {
         return stock;
+    }
+
+    // Setter
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setPrice(int price) {
+        this.price = price;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public void setStock(int stock) {
+        this.stock = stock;
     }
 
     // 상품 출력

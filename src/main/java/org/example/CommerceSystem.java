@@ -13,6 +13,11 @@ class CommerceSystem {
         this.scanner = new Scanner(System.in);
     }
 
+    // Getter
+    public List<Category> getCategories() {
+        return categories;
+    }
+
     public void start() { // 비지니스 로직
         while (true) {
             System.out.println("\n[ 실시간 커머스 플랫폼 메인 ]");

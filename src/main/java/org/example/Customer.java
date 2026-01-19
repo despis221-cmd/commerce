@@ -1,10 +1,10 @@
 package org.example;
 
 public class Customer {
-    String customerName;
-    String email;
-    String grade;
-    int totalAmount;
+    private String customerName;
+    private String email;
+    private String grade;
+    private int totalAmount;
 
     // 고객 초기화
     public Customer(String customerName, String email) {
@@ -14,6 +14,33 @@ public class Customer {
         this.grade = "브론즈"; // 초기 등급
     }
 
+    // Getter
+    public String getCustomerName() {
+        return customerName;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public String getGrade() {
+        return grade;
+    }
+
+    public int getTotalAmount() {
+        return totalAmount;
+    }
+
+    // Setter
+    public void setCustomerName(String customerName) {
+        this.customerName = customerName;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    // 금액과 등급은 내부에서 변경
     // 주문 발생 시 금액 합산, 등급 업데이트
     public void addOrderAmount(int amount) {
         this.totalAmount += amount;
