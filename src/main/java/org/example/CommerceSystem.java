@@ -26,22 +26,17 @@ class CommerceSystem {
                 System.out.println((i + 1) + ". " + categories.get(i).getCategoryName());
             }
             System.out.println("0. 종료      | 프로그램 종료");
-            System.out.print("입력: ");
 
-            int input = -1;
-
-            // 입력 오류 처리
-            try {
-                input = Integer.parseInt(scanner.nextLine());
-            } catch (NumberFormatException e) {
-                System.out.println("숫자를 입력해주세요.");
-                continue; // 다시 반복
-            }
+            int input = inputNum();
 
             // 0 입력 시 프로그램 종료
             if (input == 0) {
                 System.out.println("커머스 플랫폼을 종료합니다.");
                 break;
+            }
+
+            if (input == -1) {
+                continue;
             }
 
             // 카테고리 번호 선택 시 해당 카테고리 메뉴
@@ -67,30 +62,34 @@ class CommerceSystem {
             }
             System.out.println("0. 뒤로가기");
 
-            System.out.print("입력: ");
-            int input = -1;
-
-            // 입력 오류 방지
-            try {
-                input = Integer.parseInt(scanner.nextLine());
-            } catch (NumberFormatException e) {
-                System.out.println("숫자를 입력해주세요.");
-                continue;
-            }
+            int input = inputNum();
 
             // 0 입력 시 전체 메뉴
             if (input == 0) {
                 return;
             }
 
+            if (input == -1) {
+                continue;
+            }
+
             // 상품 번호 선택 시 상세 정보 출력
             if (input > 0 && input <= products.size()) {
                 Product selected = products.get(input - 1);
-                System.out.printf("선택한 상품: %s | %,d원 | %s | 재고: %d개\n",
-                        selected.getName(), selected.getPrice(), selected.getDescription(), selected.getStock());
+                selected.printDetail(); // 출력을 Product로 위임
             } else {
                 System.out.println("잘못된 입력입니다.");
             }
+        }
+    }
+
+    private int inputNum() { // 중복되는 try-catch 로직을 분리
+        System.out.print("입력: ");
+        try {
+            return Integer.parseInt(scanner.nextLine());
+        } catch (NumberFormatException e) {
+            System.out.println("숫자를 입력해주세요.");
+            return -1; // 에러 발생 시 -1
         }
     }
 }

@@ -21,15 +21,6 @@ class Category {
         return products;
     }
 
-    // Setter
-    public void setCategoryName(String name) {
-        this.name = name;
-    }
-
-    public void setProducts(List<Product> products) {
-        this.products = products;
-    }
-
     // 리스트에 상품 추가
     public void addProduct(Product product) {
         this.products.add(product);
