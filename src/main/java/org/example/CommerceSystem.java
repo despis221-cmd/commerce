@@ -6,11 +6,13 @@ import java.util.Scanner;
 class CommerceSystem {
     private List<Category> categories; // 카테고리 관리
     private Scanner scanner;
+    private Cart cart;
 
     // 카테고리 데이터 받기
     public CommerceSystem(List<Category> categories) {
         this.categories = categories;
         this.scanner = new Scanner(System.in);
+        this.cart = new Cart();
     }
 
     // Getter
@@ -84,7 +86,6 @@ class CommerceSystem {
     }
 
     private int inputNum() { // 중복되는 try-catch 로직을 분리
-        System.out.print("입력: ");
         try {
             return Integer.parseInt(scanner.nextLine());
         } catch (NumberFormatException e) {
