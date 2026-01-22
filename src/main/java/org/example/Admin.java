@@ -1,13 +1,17 @@
 package org.example;
 
+import java.text.DecimalFormat;
+import java.util.List;
 import java.util.Scanner;
 
 public class Admin {
 
     private Scanner scanner;
+    private List<Category> categories;
 
-    public Admin() {
+    public Admin(List<Category> categories) {
         this.scanner = new Scanner(System.in);
+        this.categories = categories;
     }
 
     public void adminLogin() {
@@ -51,6 +55,7 @@ public class Admin {
 
             switch (choice) {
                 case 1:
+                    addProduct();
                     break;
                 case 2:
                     break;
@@ -70,6 +75,67 @@ public class Admin {
         } catch (NumberFormatException e) {
             System.out.println("숫자를 입력해주세요.");
             return -1; // 에러 발생 시 -1
+        }
+    }
+
+    private void addProduct() {
+        System.out.println("\n어느 카테고리에 상품을 추가하시겠습니까?");
+        for (int i = 0; i < categories.size(); i++) {
+            System.out.println((i + 1) + ". " + categories.get(i).getCategoryName());
+        }
+
+        int index = inputNum();
+        if (index == -1) return; // 숫자 아님
+
+        if (index < 1 || index > categories.size()) {
+            System.out.println("잘못된 카테고리 번호입니다.");
+            return;
+        }
+
+        // 선택한 카테고리
+        Category targetCategory = categories.get(index - 1);
+
+        System.out.println("\n[ " + targetCategory.getCategoryName() + " 카테고리에 상품 추가 ]");
+
+        System.out.print("상품명을 입력해주세요: ");
+        String name = scanner.nextLine();
+
+        // 중복 검사
+        for (Product p : targetCategory.getProducts()) {
+            if (p.getName().equals(name)) {
+                System.out.println("\n" + name + "은(는) 이미 존재하는 상품입니다. 필요한 경우 수정을 시도하세요.");
+                return;
+            }
+        }
+
+        System.out.print("가격을 입력해주세요: ");
+        int price = inputNum();
+        if (price == -1) return;
+
+        System.out.print("상품 설명을 입력해주세요: ");
+        String desc = scanner.nextLine();
+
+        System.out.print("재고수량을 입력해주세요: ");
+        int stock = inputNum();
+        if (stock == -1) return;
+
+        // 3. 확인 절차 (미리보기)
+        DecimalFormat formatter = new DecimalFormat("###,###");
+        System.out.println();
+        System.out.println(name + " | " + formatter.format(price) + "원 | " + desc + " | 재고: " + stock + "개");
+        System.out.println("위 정보로 상품을 추가하시겠습니까?");
+        System.out.println("1. 확인    2. 취소");
+
+        int confirm = inputNum();
+
+        if (confirm == 1) {
+            // 진짜로 추가
+            Product newProduct = new Product(name, price, desc, stock);
+            // Category 클래스에 addProduct 메서드가 없다면 getProducts().add(newProduct)로 쓰세요
+            targetCategory.addProduct(newProduct);
+            System.out.println("\n상품이 성공적으로 추가되었습니다!");
+        } else {
+            System.out.println("\n취소되었습니다. 메뉴로 돌아갑니다.");
         }
     }
 }
