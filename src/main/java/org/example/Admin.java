@@ -8,10 +8,12 @@ public class Admin {
 
     private Scanner scanner;
     private List<Category> categories;
+    private Cart cart;
 
-    public Admin(List<Category> categories) {
+    public Admin(List<Category> categories, Cart cart) {
         this.scanner = new Scanner(System.in);
         this.categories = categories;
+        this.cart = cart;
     }
 
     public void adminLogin() {
@@ -61,8 +63,10 @@ public class Admin {
                     editProduct();
                     break;
                 case 3:
+                    deleteProduct();
                     break;
                 case 4:
+                    printProducts();
                     break;
                 default:
                     System.out.println("잘못된 입력입니다.");
@@ -207,6 +211,74 @@ public class Admin {
             default:
                 System.out.println("잘못된 입력입니다.");
         }
+    }
+
+    private void deleteProduct() {
+        System.out.print("\n삭제할 상품명을 입력해 주세요: ");
+        String searchName = scanner.nextLine();
+
+        Product target = null;
+        Category belongCategory = null;
+
+        for (Category c : categories) {
+            for (Product p : c.getProducts()) {
+                if (p.getName().equals(searchName)) {
+                    target = p;
+                    belongCategory = c;
+                    break;
+                }
+            }
+            if (target != null) break;
+        }
+
+        if (target == null) {
+            System.out.println(searchName + " 상품을 찾을 수 없습니다.");
+            return;
+        }
+
+        System.out.println("\n상품명: " + target.getName());
+        System.out.println("정말로 이 상품을 삭제하시겠습니까? 삭제된 상품은 복구할 수 없으며, 장바구니에서도 제거됩니다.");
+        System.out.println("\n1. 예          2. 아니오");
+
+        int choice = inputNum();
+        if (choice == -1) return;
+
+        if (choice == 1) {
+            belongCategory.getProducts().remove(target);
+
+            // 장바구니 삭제
+            cart.removeProduct(target);
+
+            System.out.println("\n상품이 성공적으로 삭제되었습니다.");
+        } else {
+            System.out.println("\n삭제가 취소되었습니다.");
+        }
+    }
+
+    private void printProducts() {
+        DecimalFormat formatter = new DecimalFormat("###,###");
+        int totalCount = 0;
+
+        for (Category c : categories) {
+            System.out.println("\n[ " + c.getCategoryName() + " ]");
+            List<Product> products = c.getProducts();
+
+            // 해당 카테고리에 상품이 없을 경우
+            if (products.isEmpty()) {
+                System.out.println("등록된 상품이 없습니다.");
+                continue;
+            }
+
+            for (Product p : products) {
+                System.out.println("- " + p.getName() + " | " +
+                        formatter.format(p.getPrice()) + "원 | " +
+                        "재고: " + p.getStock() + "개 | " +
+                        p.getDescription());
+                totalCount++;
+            }
+        }
+
+        System.out.println("\n총 등록된 상품 수: " + totalCount + "개");
     }
 
 }

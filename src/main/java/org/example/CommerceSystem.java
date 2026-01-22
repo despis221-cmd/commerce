@@ -74,7 +74,7 @@ class CommerceSystem {
                     System.out.println("진행 중인 주문이 취소되었습니다.");
                 }
             } else if (input == 6) { // 관리자
-                Admin admin = new Admin(this.categories); // 6 선택 시에만 생성
+                Admin admin = new Admin(this.categories, this.cart); // 6 선택 시에만 생성
                 admin.adminLogin();
             } else {
                 System.out.println("잘못된 입력입니다.");

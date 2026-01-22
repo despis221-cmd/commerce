@@ -24,6 +24,10 @@ public class Cart {
         cartItemList.clear();
     }
 
+    public void removeProduct(Product product) {
+        cartItemList.removeIf(item -> item.getProduct().equals(product));
+    }
+
     public void showCart() {
         DecimalFormat formatter = new DecimalFormat("###,###");
         System.out.println("\n[ 장바구니 내역 ]");
