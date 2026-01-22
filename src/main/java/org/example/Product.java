@@ -45,6 +45,10 @@ public class Product {
         this.stock = stock;
     }
 
+    public void decreaseStock(int quantity) {
+        this.stock -= quantity;
+    }
+
     // 상품 출력
     public void printProduct() {
         System.out.printf("%-15s | %,11d원 | %s\n", name, price, description);

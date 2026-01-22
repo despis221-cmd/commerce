@@ -79,6 +79,17 @@ class CommerceSystem {
             if (input > 0 && input <= products.size()) {
                 Product selected = products.get(input - 1);
                 selected.printDetail(); // 출력을 Product로 위임
+
+                System.out.println("담을 수량을 입력해 주세요.");
+                int quantity = inputNum();
+
+                // 재고 부족 시 경고
+                if (selected.getStock() < quantity) {
+                    System.out.println("재고가 부족합니다.");
+                } else {
+                    cart.add(selected, quantity);
+                    System.out.println(selected.getName() + "(이)가 " + quantity + "개 장바구니에 추가되었습니다.");
+                }
             } else {
                 System.out.println("잘못된 입력입니다.");
             }
