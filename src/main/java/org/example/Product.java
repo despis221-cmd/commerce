@@ -51,11 +51,6 @@ public class Product {
 
     // 상품 출력
     public void printProduct() {
-        System.out.printf("%-15s | %,11d원 | %s\n", name, price, description);
-    }
-
-    // 선택한 상품
-    public void printDetail() {
-        System.out.printf("선택한 상품: %s | %,d원 | %s | 재고: %d개\n", name, price, description, stock);
+        System.out.printf("%-15s | %,11d원 | %s | 재고: %d개\n", name, price, description, stock);
     }
 }

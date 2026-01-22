@@ -1,5 +1,6 @@
 package org.example;
 
+import java.text.DecimalFormat;
 import java.util.List;
 import java.util.Scanner;
 
@@ -27,7 +28,13 @@ class CommerceSystem {
             for (int i = 0; i < categories.size(); i++) {
                 System.out.println((i + 1) + ". " + categories.get(i).getCategoryName());
             }
-            System.out.println("0. 종료      | 프로그램 종료");
+            System.out.println("0. 종료           | 프로그램 종료");
+
+            if (!cart.empty()) {
+                System.out.println("\n[ 주문 관리 ]");
+                System.out.println("4. 장바구니 확인    | 장바구니를 확인 후 주문합니다.");
+                System.out.println("5. 주문 취소       | 진행 중인 주문을 취소합니다.");
+            }
 
             int input = inputNum();
 
@@ -44,6 +51,27 @@ class CommerceSystem {
             // 카테고리 번호 선택 시 해당 카테고리 메뉴
             if (input > 0 && input <= categories.size()) {
                 showCategoryMenu(categories.get(input - 1));
+            } else if (input == 4 || input == 5) {
+                if (cart.empty()) {
+                    System.out.println("잘못된 입력입니다.");
+                    continue;
+                }
+
+                if (input == 4) {
+                    System.out.println("\n아래와 같이 주문 하시겠습니까?");
+                    cart.showCart();
+
+                    System.out.println("\n1. 주문 확정      2. 메인으로 돌아가기");
+                    int orderChoice = inputNum();
+
+                    if (orderChoice == 1) {
+                        cart.order();
+                    }
+
+                } else if (input == 5) {
+                    cart.clear(); // 장바구니 비우기
+                    System.out.println("진행 중인 주문이 취소되었습니다.");
+                }
             } else {
                 System.out.println("잘못된 입력입니다.");
             }
@@ -78,14 +106,15 @@ class CommerceSystem {
             // 상품 번호 선택 시 상세 정보 출력
             if (input > 0 && input <= products.size()) {
                 Product selected = products.get(input - 1);
-                selected.printDetail(); // 출력을 Product로 위임
 
+                DecimalFormat formatter = new DecimalFormat("###,###");
+                System.out.println("\n" + selected.getName() + " | " + formatter.format(selected.getPrice()) + "원 | " + selected.getDescription());
                 System.out.println("\n위 상품을 장바구니에 추가하시겠습니까?");
                 System.out.println("1. 확인        2. 취소");
 
                 int choice = inputNum();
                 if (choice == 1) {
-                    System.out.println("담을 수량을 입력해 주세요.");
+                    System.out.println("\n담을 수량을 입력해 주세요.");
                     int quantity = inputNum();
 
                     // 재고 부족 시 경고
@@ -93,7 +122,7 @@ class CommerceSystem {
                         System.out.println("재고가 부족합니다.");
                     } else {
                         cart.add(selected, quantity);
-                        System.out.println(selected.getName() + "(이)가 " + quantity + "개 장바구니에 추가되었습니다.");
+                        System.out.println("\n" + selected.getName() + "(이)가 " + quantity + "개 장바구니에 추가되었습니다.");
                     }
                 }
             } else {
