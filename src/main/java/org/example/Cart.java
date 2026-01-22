@@ -14,8 +14,29 @@ public class Cart {
     }
 
     public void add(Product product, int quantity) {
+
+        for (CartItem item : cartItemList) {
+            if (item.getProduct().getName().equals(product.getName())) { // 이름으로 비교
+                if (item.getQuantity() + quantity > product.getStock()) {
+                    int remain = product.getStock() - item.getQuantity();
+                    System.out.println("재고가 부족합니다. (현재 장바구니: " + item.getQuantity() + "개, 남은 수량: " + remain + "개)");
+                    return;
+                }
+
+                item.addQuantity(quantity);
+                System.out.println("\n" + product.getName() + "의 수량이 " + quantity + "개 추가되었습니다.");
+                return;
+            }
+        }
+
+        if (quantity > product.getStock()) {
+            System.out.println("재고가 부족합니다. (현재 재고: " + product.getStock() + "개)");
+            return;
+        }
+
         CartItem newItem = new CartItem(product, quantity);
         this.cartItemList.add(newItem); // 리스트에 추가
+        System.out.println("\n" + product.getName() + "가 " + quantity + "개 장바구니에 추가되었습니다.");
     }
 
     public boolean empty() {

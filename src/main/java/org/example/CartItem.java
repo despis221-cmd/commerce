@@ -9,6 +9,10 @@ public class CartItem {
         this.quantity = quantity;
     }
 
+    public void addQuantity(int count) {
+        this.quantity += count;
+    }
+
     // Getter
     public Product getProduct() {
         return product;

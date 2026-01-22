@@ -142,7 +142,7 @@ class CommerceSystem {
             switch (filter) {
                 case 1:
                     products = category.getProducts();
-                    System.out.println("\n[ 전체 상품 목록 ]");
+                    System.out.print("\n[ 전체 상품 목록 ]");
                     break;
                 case 2:
                     products = category.getProducts().stream()
@@ -169,6 +169,7 @@ class CommerceSystem {
 
             // 상품 목록 출력
             while (true) {
+                System.out.println();
                 IntStream.range(0, products.size())
                         .forEach(i -> {
                             Product p = products.get(i);
@@ -196,19 +197,18 @@ class CommerceSystem {
                     System.out.println("1. 확인        2. 취소");
 
                     int choice = inputNum();
+                    if (choice == -1) {
+                        continue;
+                    }
                     if (choice == 1) {
                         System.out.println("\n담을 수량을 입력해 주세요.");
                         int quantity = inputNum();
 
-                        // 재고 부족 시 경고
-                        if (selected.getStock() < quantity) {
-                            System.out.println("재고가 부족합니다.");
-                        } else {
-                            cart.add(selected, quantity);
-                            System.out.println("\n" + selected.getName() + "(이)가 " + quantity + "개 장바구니에 추가되었습니다.\n");
+                        if (quantity == -1) {
+                            continue;
                         }
-                    }
-                    else if (choice == 2) {
+                        cart.add(selected, quantity);
+                    } else if (choice == 2) {
                         System.out.println("취소되었습니다.");
                     } else {
                         System.out.println("잘못된 입력입니다.");
