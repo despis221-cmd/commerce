@@ -4,6 +4,7 @@ import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+import java.util.stream.Collectors;
 
 public class Cart {
     private List<CartItem> cartItemList;
@@ -93,5 +94,16 @@ public class Cart {
         } else {
             System.out.println("주문이 취소되었습니다.");
         }
+    }
+
+    public boolean removeProductByName(String name) {
+        int oldSize = cartItemList.size();
+
+        // 같지 않은 것만 남기기
+        this.cartItemList = cartItemList.stream()
+                .filter(item -> !item.getProduct().getName().equals(name))
+                .collect(Collectors.toList());
+
+        return cartItemList.size() < oldSize;
     }
 }
