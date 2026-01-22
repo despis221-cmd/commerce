@@ -58,6 +58,7 @@ public class Admin {
                     addProduct();
                     break;
                 case 2:
+                    editProduct();
                     break;
                 case 3:
                     break;
@@ -73,7 +74,7 @@ public class Admin {
         try {
             return Integer.parseInt(scanner.nextLine());
         } catch (NumberFormatException e) {
-            System.out.println("숫자를 입력해주세요.");
+            System.out.println("숫자를 입력해 주세요.");
             return -1; // 에러 발생 시 -1
         }
     }
@@ -97,7 +98,7 @@ public class Admin {
 
         System.out.println("\n[ " + targetCategory.getCategoryName() + " 카테고리에 상품 추가 ]");
 
-        System.out.print("상품명을 입력해주세요: ");
+        System.out.print("상품명을 입력해 주세요: ");
         String name = scanner.nextLine();
 
         // 중복 검사
@@ -108,18 +109,17 @@ public class Admin {
             }
         }
 
-        System.out.print("가격을 입력해주세요: ");
+        System.out.print("가격을 입력해 주세요: ");
         int price = inputNum();
         if (price == -1) return;
 
-        System.out.print("상품 설명을 입력해주세요: ");
+        System.out.print("상품 설명을 입력해 주세요: ");
         String desc = scanner.nextLine();
 
-        System.out.print("재고수량을 입력해주세요: ");
+        System.out.print("재고수량을 입력해 주세요: ");
         int stock = inputNum();
         if (stock == -1) return;
 
-        // 3. 확인 절차 (미리보기)
         DecimalFormat formatter = new DecimalFormat("###,###");
         System.out.println();
         System.out.println(name + " | " + formatter.format(price) + "원 | " + desc + " | 재고: " + stock + "개");
@@ -129,13 +129,84 @@ public class Admin {
         int confirm = inputNum();
 
         if (confirm == 1) {
-            // 진짜로 추가
             Product newProduct = new Product(name, price, desc, stock);
-            // Category 클래스에 addProduct 메서드가 없다면 getProducts().add(newProduct)로 쓰세요
             targetCategory.addProduct(newProduct);
             System.out.println("\n상품이 성공적으로 추가되었습니다!");
         } else {
             System.out.println("\n취소되었습니다. 메뉴로 돌아갑니다.");
         }
     }
+
+    private void editProduct() {
+        System.out.print("\n수정할 상품명을 입력해 주세요: ");
+        String searchName = scanner.nextLine();
+
+        Product target = null;
+
+        for (Category c : categories) {
+            for (Product p : c.getProducts()) {
+                if (p.getName().equals(searchName)) {
+                    target = p;
+                    break;
+                }
+            }
+            if (target != null) break;
+        }
+
+        if (target == null) {
+            System.out.println(searchName + " 상품을 찾을 수 없습니다.");
+            return;
+        }
+
+        // 상품 정보 출력
+        DecimalFormat formatter = new DecimalFormat("###,###");
+        System.out.println("현재 상품 정보: " + target.getName() + " | " + formatter.format(target.getPrice()) + "원 | " + target.getDescription() + " | 재고: " + target.getStock() + "개");
+
+        System.out.println("\n수정할 항목을 선택해 주세요:");
+        System.out.println("1. 가격");
+        System.out.println("2. 설명");
+        System.out.println("3. 재고 수량");
+
+        int choice = inputNum();
+        if (choice == -1) {
+            return;
+        }
+
+        switch (choice) {
+            case 1:
+                System.out.println("현재 가격: " + formatter.format(target.getPrice()) + "원");
+                System.out.print("새로운 가격을 입력해 주세요: ");
+                int newPrice = inputNum();
+                if (newPrice != -1) {
+                    int oldPrice = target.getPrice();
+                    target.setPrice(newPrice);
+                    System.out.println("\n" + target.getName() + "의 가격이 " + formatter.format(oldPrice) + "원 → " + formatter.format(newPrice) + "원으로 수정되었습니다.");
+                }
+                break;
+
+            case 2:
+                System.out.println("현재 설명: " + target.getDescription());
+                System.out.print("새로운 설명을 입력해 주세요: ");
+                String newDesc = scanner.nextLine();
+                target.setDescription(newDesc);
+                System.out.println("\n" + target.getName() + "의 설명이 수정되었습니다.");
+                break;
+
+            case 3:
+                System.out.println("현재 재고: " + target.getStock() + "개");
+                System.out.print("새로운 재고 수량을 입력해 주세요: ");
+                int newStock = inputNum();
+
+                if (newStock != -1) {
+                    int oldStock = target.getStock();
+                    target.setStock(newStock);
+                    System.out.println("\n" + target.getName() + "의 재고가 " + oldStock + "개 → " + newStock + "개로 수정되었습니다.");
+                }
+                break;
+
+            default:
+                System.out.println("잘못된 입력입니다.");
+        }
+    }
+
 }
