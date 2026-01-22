@@ -29,6 +29,7 @@ class CommerceSystem {
                 System.out.println((i + 1) + ". " + categories.get(i).getCategoryName());
             }
             System.out.println("0. 종료           | 프로그램 종료");
+            System.out.println("6. 관리자 모드");
 
             if (!cart.empty()) {
                 System.out.println("\n[ 주문 관리 ]");
@@ -72,6 +73,9 @@ class CommerceSystem {
                     cart.clear(); // 장바구니 비우기
                     System.out.println("진행 중인 주문이 취소되었습니다.");
                 }
+            } else if (input == 6) { // 관리자
+                Admin admin = new Admin(); // 6 선택 시에만 생성
+                admin.adminLogin();
             } else {
                 System.out.println("잘못된 입력입니다.");
             }
