@@ -3,8 +3,8 @@ package org.example;
 import java.util.List;
 
 class Category {
-    private String name;
-    private List<Product> products;
+    private final String name;
+    private final List<Product> products;
 
     // 카테고리 이름, 상품 리스트 초기화
     public Category(String categoryName, List<Product> products) {

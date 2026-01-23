@@ -20,4 +20,16 @@ public enum Grade {
     public int calculateDiscount(int price) {
         return (int) (price * (discount / 100.0));
     }
+
+    public static Grade decideGrade(int totalAmount) {
+        if (totalAmount >= 2000000) {
+            return PLATINUM;
+        } else if (totalAmount >= 1000000) {
+            return GOLD;
+        } else if (totalAmount >= 500000) {
+            return SILVER;
+        } else {
+            return BRONZE;
+        }
+    }
 }

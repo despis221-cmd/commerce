@@ -29,10 +29,6 @@ public class Product {
     }
 
     // Setter
-    public void setName(String name) {
-        this.name = name;
-    }
-
     public void setPrice(int price) {
         this.price = price;
     }
@@ -47,10 +43,5 @@ public class Product {
 
     public void decreaseStock(int quantity) {
         this.stock -= quantity;
-    }
-
-    // 상품 출력
-    public void printProduct() {
-        System.out.printf("%-15s | %,11d원 | %s | 재고: %d개\n", name, price, description, stock);
     }
 }
